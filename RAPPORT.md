@@ -6,6 +6,22 @@ Dépôt : vincitasks
 ## Jour 1 – Contrôle des changements et premier pipeline
 - Règles de protection choisies et justification :
 
+Restrict deletions : Empêche la suppression accidentelle ou malveillante de la branche principale.
+
+Block force pushes : Évite l'écrasement de l'historique Git et la perte de commits existants.
+
+Require a pull request before merging : Garantit que toute modification de main passe par une Pull Request.
+
+Require 1 approval : Assure qu'au moins un autre développeur valide les modifications avant leur intégration.
+
+Dismiss stale pull request approvals when new commits are pushed : Oblige à refaire une revue après chaque nouveau commit afin de valider les dernières modifications.
+
+Require review from Code Owners : Garantit que les responsables des fichiers concernés participent à leur revue.
+
+Require conversation resolution before merging : Empêche la fusion tant que les commentaires de revue ne sont pas résolus.
+
+Bypass list vide : Empêche certains utilisateurs de contourner les règles de protection définies.
+
 Voici les captures d'écran de la configuration :
 
 ![Configuration 1](screenshots/preuve_etape3_1.png)
