@@ -65,7 +65,7 @@ Comparaison du temps d'installation des dépendances :
 
 | Exécution | Cache | Durée |
 |---|---|---|
-| Première exécution | Désactivé | XX secondes |
+| Première exécution | Désactivé | 29 secondes |
 | Deuxième exécution | Activé (création) | XX secondes |
 | Troisième exécution | Activé (réutilisation) | XX secondes |
 
