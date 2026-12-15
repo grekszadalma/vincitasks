@@ -59,6 +59,20 @@ FAILED tests/test_tasks.py::test_health - AssertionError: assert 'ok' == 'ko'
 Error: Process completed with exit code 1.
 
 
+### Étape 11 – Cache des dépendances pip
+
+Comparaison du temps d'installation des dépendances :
+
+| Exécution | Cache | Durée |
+|---|---|---|
+| Première exécution | Désactivé | XX secondes |
+| Deuxième exécution | Activé (création) | XX secondes |
+| Troisième exécution | Activé (réutilisation) | XX secondes |
+
+Le cache pip permet de réutiliser les dépendances téléchargées lors des exécutions précédentes. Cela réduit les téléchargements inutiles et peut accélérer le pipeline CI.
+
+
+
 
 ## Jour 2 – Build, versionnement et déploiement continu
 
