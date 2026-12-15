@@ -44,6 +44,8 @@ Question à traiter dans le rapport : combien de temps s'est écoulé entre votr
 
 21 s
 
+Cette durée est importante pour l'équipe car elle permet de détecter rapidement les erreurs, de corriger les problèmes avant qu'ils ne soient intégrés dans main et de réduire le temps perdu en débogage. Un retour rapide améliore la productivité, facilite la collaboration et garantit une meilleure qualité du code.
+
 L'erreur vient de la ligne 4 :
 
 tests/test_tasks.py:4: AssertionError
