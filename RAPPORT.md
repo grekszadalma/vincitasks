@@ -34,8 +34,13 @@ Voici les captures d'écran de la configuration :
 
 ![Refus du push direct](screenshots/preuve_etape4.png)
 
-- Durée du pipeline avant / après cache :
+- Durée du pipeline avant / après cache : 
+
+Avant : 3 s
+Après : 
 - Difficultés rencontrées :
+
+Question à traiter dans le rapport : combien de temps s'est écoulé entre votre push et le moment où vous avez su que le test échouait ? Pourquoi cette durée est-elle importante pour l'équipe ?
 
 ## Jour 2 – Build, versionnement et déploiement continu
 
