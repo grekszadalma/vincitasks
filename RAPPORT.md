@@ -42,22 +42,6 @@ Après :
 
 Question à traiter dans le rapport : combien de temps s'est écoulé entre votre push et le moment où vous avez su que le test échouait ? Pourquoi cette durée est-elle importante pour l'équipe ?
 
-21 s
-
-L'erreur vient de la ligne 4 :
-
-tests/test_tasks.py:4: AssertionError
-- generated xml file: /home/runner/work/vincitasks/vincitasks/rapport-tests.xml -
-=========================== short test summary info ============================
-FAILED tests/test_tasks.py::test_health - AssertionError: assert 'ok' == 'ko'
-  
-  - ko
-  + ok
-========================= 1 failed, 7 passed in 0.08s ==========================
-Error: Process completed with exit code 1.
-
-
-
 ## Jour 2 – Build, versionnement et déploiement continu
 
 ## Jour 3 – Sécurité dans le pipeline (secrets, SAST, SCA)
