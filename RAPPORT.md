@@ -67,7 +67,7 @@ Comparaison du temps d'installation des dépendances :
 |---|---|---|
 | Première exécution | Désactivé | 29 secondes |
 | Deuxième exécution | Activé (création) | 36 secondes |
-| Troisième exécution | Activé (réutilisation) | XX secondes |
+| Troisième exécution | Activé (réutilisation) | 30 secondes |
 
 Le cache pip permet de réutiliser les dépendances téléchargées lors des exécutions précédentes. Cela réduit les téléchargements inutiles et peut accélérer le pipeline CI.
 
