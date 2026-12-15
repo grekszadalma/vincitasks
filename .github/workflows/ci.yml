@@ -55,7 +55,11 @@ jobs:
           cache-dependency-path: requirements-dev.txt
 
       - name: Install dependencies
-        run: pip install -r requirements-dev.txt
+        run: |
+          START=$(date +%s)
+          pip install -r requirements-dev.txt
+          END=$(date +%s)
+          echo "Installation duration: $((END - START)) seconds"
 
       - name: Run tests
         run: pytest --junitxml=rapport-tests.xml
