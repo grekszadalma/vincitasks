@@ -15,7 +15,7 @@ def close_db(_exc=None):
     if db is not None:
         db.close()
 
-#test
+#testing
 
 def init_db(app):
     app.teardown_appcontext(close_db)
