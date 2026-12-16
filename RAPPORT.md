@@ -34,7 +34,70 @@ Voici les captures d'écran de la configuration :
 
 ![Refus du push direct](screenshots/preuve_etape4.png)
 
-- Durée du pipeline avant / après cache :
+- Durée du pipeline avant / après cache : 
+
+Avant : 3 s
+Après : 
+
+
+Question à traiter dans le rapport : combien de temps s'est écoulé entre votre push et le moment où vous avez su que le test échouait ? Pourquoi cette durée est-elle importante pour l'équipe ?
+
+21 s
+
+Cette durée est importante pour l'équipe car elle permet de détecter rapidement les erreurs, de corriger les problèmes avant qu'ils ne soient intégrés dans main et de réduire le temps perdu en débogage. Un retour rapide améliore la productivité, facilite la collaboration et garantit une meilleure qualité du code.
+
+L'erreur vient de la ligne 4 :
+
+tests/test_tasks.py:4: AssertionError
+- generated xml file: /home/runner/work/vincitasks/vincitasks/rapport-tests.xml -
+=========================== short test summary info ============================
+FAILED tests/test_tasks.py::test_health - AssertionError: assert 'ok' == 'ko'
+  
+  - ko
+  + ok
+========================= 1 failed, 7 passed in 0.08s ==========================
+Error: Process completed with exit code 1.
+
+
+### Étape 11 – Cache des dépendances pip
+
+Comparaison du temps d'installation des dépendances :
+
+| Exécution | Cache | Durée |
+|---|---|---|
+| Première exécution | Désactivé | 29 secondes |
+| Deuxième exécution | Activé (création) | 36 secondes |
+| Troisième exécution | Activé (réutilisation) | 30 secondes |
+
+Le cache pip permet de réutiliser les dépendances téléchargées lors des exécutions précédentes. Cela réduit les téléchargements inutiles et peut accélérer le pipeline CI.
+
+### Étape 10 – Deux jobs et une matrice
+
+Le pipeline a été séparé en deux jobs indépendants dans leur responsabilité : `lint` et `test`.
+
+Le job `test` dépend du job `lint` grâce à `needs: lint`. Une matrice permet d'exécuter automatiquement les tests sur Python 3.11 et 3.12.
+
+Les rapports de tests au format JUnit sont archivés avec `actions/upload-artifact@v4`, même en cas d'échec.
+
+### Étape 12 – Pipeline obligatoire
+
+Les trois status checks (Lint, Test Python 3.11 et Test Python 3.12) ont été ajoutés aux règles de protection de la branche `main`.
+
+L'option `Require branches to be up to date before merging` a également été activée.
+
+Une Pull Request avec des tests échoués ne peut donc pas être fusionnée.
+
+![Pipeline obligatoire](screenshots/preuve_etape12.png)
+
+### Étape 13 – Badge et annulation des exécutions
+
+Un badge CI a été ajouté au README pour afficher le statut du pipeline.
+
+La fonctionnalité `concurrency` a été configurée pour annuler automatiquement les exécutions précédentes lorsqu'un nouveau commit est poussé sur la même branche.
+
+
+![Badge ajouté](screenshots/preuve_badge.png)
+
 - Difficultés rencontrées :
 
 ## Jour 2 – Build, versionnement et déploiement continu
