@@ -1,0 +1,49 @@
+
+# Define pipeline triggers
+workflow:
+  rules:
+    # Trigger on pushes to branches (exclude tags)
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH'
+
+    # Trigger on Merge Requests
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+
+    # Ignore all other events
+    - when: never
+
+stages:
+  - lint
+  - test
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+cache:
+  key:
+    files:
+      - requirements-dev.txt
+  paths:
+    - .cache/pip/
+
+lint:
+  stage: lint
+  image: python:3.12
+  script:
+    - pip install -r requirements-dev.txt
+    - ruff check .
+
+test:
+  stage: test
+  image: python:${PYTHON_VERSION}
+  parallel:
+    matrix:
+      - PYTHON_VERSION: ["3.11", "3.12"]
+  script:
+    - pip install -r requirements-dev.txt
+    - pytest --junitxml=rapport-tests.xml
+  artifacts:
+    when: always
+    reports:
+      junit: rapport-tests.xml
+    paths:
+      - rapport-tests.xml
