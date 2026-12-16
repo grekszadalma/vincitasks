@@ -175,6 +175,8 @@ La fonctionnalité `concurrency` a été configurée pour annuler automatiquemen
 
 ![La taille des images Docker](screenshots/preuve_images_taille.png)
 
+![Résultat du curl](screenshots/preuve_curl.png)
+
 
 - Etape 3 : 
 
