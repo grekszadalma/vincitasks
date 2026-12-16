@@ -98,6 +98,75 @@ La fonctionnalité `concurrency` a été configurée pour annuler automatiquemen
 
 ![Badge ajouté](screenshots/preuve_badge.png)
 
+## Bonus – Sécurisation et comparaison des pipelines CI/CD
+
+### 1. Reproduction du pipeline sur GitLab CI/CD
+
+- Création d'un projet sur GitLab.com et configuration du dépôt distant `gitlab`.
+- Publication du code source sur GitLab.
+- Création du fichier `.gitlab-ci.yml` à la racine du projet.
+- Reproduction des deux étapes du pipeline :
+  - `lint` : installation des dépendances et vérification du code avec Ruff.
+  - `test` : exécution des tests automatisés avec Python 3.11 et 3.12 grâce à `parallel.matrix`.
+- Configuration du cache pip pour accélérer l'installation des dépendances.
+- Publication des rapports de tests au format JUnit avec `artifacts` et `when: always`.
+- Configuration de `workflow: rules` pour déclencher le pipeline lors des pushs sur les branches et des événements de Merge Request.
+
+**Justification :** reproduire le pipeline GitHub Actions sur une seconde plateforme afin de comparer les outils d'intégration continue et de comprendre leurs mécanismes de configuration.
+
+### 2. Exiger des commits signés avec une clé SSH
+
+- Génération d'une clé SSH dédiée à la signature des commits.
+- Ajout de la clé publique dans les paramètres GitHub avec le type `Signing Key`.
+- Configuration de Git pour utiliser le format SSH et signer automatiquement les nouveaux commits.
+- Activation de `commit.gpgsign=true`.
+- Vérification des signatures avec `git verify-commit HEAD`.
+- Activation de la règle `Require signed commits` sur la branche `main`.
+
+**Justification :** garantir l'authenticité et l'intégrité des commits en permettant de vérifier leur signature avant leur intégration dans la branche principale.
+
+![Commit signé](screenshots/preuve_commit_signe.png)
+![Commit vérifié sur Github](screenshots/preuve_commit_verified.png)
+
+### 3. Ajouter un hook pre-commit exécutant Ruff
+
+- Ajout de `pre-commit` dans les dépendances de développement (`requirements-dev.txt`).
+- Création du fichier `.pre-commit-config.yaml` avec un hook local exécutant `ruff check` sur les fichiers Python.
+- Installation du hook avec `pre-commit install`.
+- Exécution automatique de Ruff avant chaque commit.
+
+**Justification :** détecter les erreurs de qualité du code dès le développement et empêcher la création de commits contenant des erreurs de linting.
+
+### 4. Tests et validation
+
+- Test du hook avec un import inutilisé afin de provoquer une erreur Ruff.
+- Vérification du blocage du commit par le hook pre-commit.
+- Correction automatique de l'organisation des imports avec `ruff check --fix`.
+- Nouvelle tentative de commit avec validation réussie du hook.
+- Vérification de la signature SSH du commit avec `git verify-commit HEAD`.
+- Vérification du statut `Verified` sur GitHub.
+
+**Résultat :** les commits sont automatiquement signés et contrôlés avant leur création. Le hook Ruff bloque les commits contenant des erreurs de linting, tandis que la signature SSH permet de vérifier leur authenticité.
+
+![Precommit - tests non passés](screenshots/preuve_precommit.png)
+![Precommit - tests passés](screenshots/preuve_precommit_passed.png)
+
+### 5. Comparaison des syntaxes GitHub Actions et GitLab CI/CD
+
+| Fonctionnalité | GitHub Actions | GitLab CI/CD |
+|---|---|---|
+| Fichier de configuration | `.github/workflows/ci.yml` | `.gitlab-ci.yml` |
+| Déclencheurs | `on:` | `workflow: rules` |
+| Organisation | Jobs et Steps | Stages et Jobs |
+| Dépendances entre jobs | `needs` | Ordre des stages ou `needs` |
+| Matrice de versions | `strategy.matrix` | `parallel.matrix` |
+| Image d'exécution | `runs-on` et `setup-python` | `image` |
+| Commandes | `run` | `script` |
+| Cache | `actions/cache` ou `setup-python` | `cache` |
+| Rapports de tests | `actions/upload-artifact` | `artifacts:reports:junit` |
+
+**Conclusion :** GitHub Actions et GitLab CI/CD permettent tous deux d'automatiser les contrôles de qualité et les tests. GitHub Actions repose sur une organisation en jobs et steps, tandis que GitLab CI/CD structure les exécutions autour de stages. Les deux solutions offrent des fonctionnalités similaires, mais utilisent des syntaxes et des mécanismes de configuration différents.
+
 - Difficultés rencontrées :
 
 ## Jour 2 – Build, versionnement et déploiement continu
