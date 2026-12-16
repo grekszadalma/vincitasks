@@ -1,4 +1,16 @@
 
+# Define pipeline triggers
+workflow:
+  rules:
+    # Trigger on pushes to branches (exclude tags)
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH'
+
+    # Trigger on Merge Requests
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+
+    # Ignore all other events
+    - when: never
+
 stages:
   - lint
   - test
