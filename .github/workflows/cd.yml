@@ -64,6 +64,7 @@ jobs:
           echo "value=ghcr.io/${GITHUB_REPOSITORY,,}@${{ steps.build.outputs.digest }}" >> "$GITHUB_OUTPUT"
 
   
+  
   deploy-recette:
     name: Deploy to recette
     needs: image
@@ -84,15 +85,10 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Deploy to recette
-        env:
-          IMAGE: ${{ needs.image.outputs.image_ref }}
-          ENVIRONMENT: recette
-        run: bash scripts/deploy.sh
+        run: bash scripts/deploy.sh recette "${{ needs.image.outputs.image_ref }}"
 
-      - name: Smoke tests recette
-        env:
-          ENVIRONMENT: recette
-        run: bash scripts/smoke-tests.sh
+      - name: Smoke test recette
+        run: bash scripts/smoke-test.sh "${{ needs.image.outputs.version }}"
 
   deploy-production:
     name: Deploy to production
@@ -114,15 +110,10 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Deploy to production
-        env:
-          IMAGE: ${{ needs.image.outputs.image_ref }}
-          ENVIRONMENT: production
-        run: bash scripts/deploy.sh
+        run: bash scripts/deploy.sh production "${{ needs.image.outputs.image_ref }}"
 
-      - name: Smoke tests production
-        env:
-          ENVIRONMENT: production
-        run: bash scripts/smoke-tests.sh
+      - name: Smoke test production
+        run: bash scripts/smoke-test.sh "${{ needs.image.outputs.version }}"
 
       - name: Deployment summary
         run: |
@@ -134,4 +125,3 @@ jobs:
             echo "- **Commit:** ${{ github.sha }}"
             echo "- **Author:** ${{ github.event.head_commit.author.name || github.actor }}"
           } >> "$GITHUB_STEP_SUMMARY"
-
