@@ -114,6 +114,10 @@ La fonctionnalité `concurrency` a été configurée pour annuler automatiquemen
 
 **Justification :** reproduire le pipeline GitHub Actions sur une seconde plateforme afin de comparer les outils d'intégration continue et de comprendre leurs mécanismes de configuration.
 
+![Pipeline CI passé sur Gitlab](screenshots/preuve_gitlab1.png)
+
+![Repo sur Gitlab](screenshots/preuve_gitlab2.png)
+
 ### 2. Exiger des commits signés avec une clé SSH
 
 - Génération d'une clé SSH dédiée à la signature des commits.
