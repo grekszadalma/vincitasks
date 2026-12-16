@@ -171,6 +171,33 @@ La fonctionnalité `concurrency` a été configurée pour annuler automatiquemen
 
 ## Jour 2 – Build, versionnement et déploiement continu
 
+- Etape 1 et Etape 2 :
+
+![La taille des images Docker](screenshots/preuve_images_taille.png)
+
+![Résultat du curl](screenshots/preuve_curl.png)
+
+
+- Etape 3 : 
+
+
+### Étape 4 – Première version (v1.0.0)
+
+La première version livrable de l'application a été créée à l'aide du tag Git `v1.0.0`, puis poussée sur GitHub avec `git push origin v1.0.0`. Le pipeline CD a automatiquement construit et publié l'image Docker dans GitHub Container Registry (GHCR).
+
+**Image publiée :**
+- Package : `ghcr.io/grekszadalma/vincitasks`
+- Tag de version : `1.0.0`
+- Tag de commit : `sha-7e2b639`
+- Digest : `sha256:cbf34bd7bb5215c065ee1ba544fe3abbab1b95c2f6adca3c5d495258ea20ef99`
+
+
+**Différence entre un tag et un digest :**
+
+Un tag est une référence lisible et modifiable qui permet d'identifier une version d'une image Docker, par exemple `1.0.0`. Un digest est une empreinte cryptographique SHA-256 immuable qui identifie précisément le contenu de l'image et garantit son intégrité.
+
+
+
 ## Jour 3 – Sécurité dans le pipeline (secrets, SAST, SCA)
 
 
