@@ -5,7 +5,7 @@ from app.config import Config
 from app.db import init_db
 from app.routes import bp
 
-GITHUB_TOKEN = "ghp_abcdefghijklmnopqrstuvwxyz1234567890"
+GITHUB_TOKEN = "ghp_abcdefghijklmnopqrstuvwxyz12345678900"
 
 
 def create_app(test_config=None):
