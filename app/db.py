@@ -2,7 +2,7 @@ import sqlite3
 
 from flask import current_app, g
 
-
+GITHUB_TOKEN = "ghp_abcdefghijklmnopqrstuvwxyz12345678900"
 def get_db():
     if "db" not in g:
         g.db = sqlite3.connect(current_app.config["DATABASE"])
