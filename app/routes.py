@@ -26,7 +26,6 @@ def list_tasks():
     return jsonify([_to_dict(r) for r in rows])
 
 
-
 @bp.post("/tasks")
 def create_task():
     data = request.get_json(silent=True) or {}
