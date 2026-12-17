@@ -235,4 +235,66 @@ la présence des valeurs dans le dépôt, mais oblige les collaborateurs à se
 resynchroniser et ne nettoie pas automatiquement les clones, forks ou caches.
 Elle ne remplace jamais la révocation de la clé exposée.
 
+
+## TP 3B – Pipeline de sécurité
+
+### Étape 7 – Compléter security.yml
+
+Le workflow `security.yml` a été complété avec quatre déclencheurs :
+- Push sur la branche `main`.
+- Pull Request vers `main`.
+- Exécution planifiée chaque lundi à 6 h UTC (`0 6 * * 1`).
+- Déclenchement manuel avec `workflow_dispatch`.
+
+Cinq jobs indépendants sont exécutés en parallèle :
+
+| Job | Outil | Rôle | Bloquant |
+|---|---|---|---|
+| secrets | Gitleaks | Détection des secrets exposés dans le dépôt. | Oui |
+| sast | Semgrep | Analyse statique du code Python avec les règles `p/python` et `p/owasp-top-ten`. Export des résultats au format SARIF. | Non |
+| bandit | Bandit | Détection des mauvaises pratiques de sécurité dans les fichiers Python (`app/` et `wsgi.py`). | Oui |
+| sca | pip-audit et Trivy | Recherche des vulnérabilités dans les dépendances Python et le système de fichiers. | Oui |
+| image | Trivy | Construction et analyse de l'image Docker, puis génération d'un SBOM au format CycloneDX. | Oui |
+
+Les analyses Trivy ciblent les vulnérabilités de sévérité HIGH et CRITICAL non corrigées (`ignore-unfixed: true`).
+
+Le rapport SARIF généré par Semgrep est envoyé à GitHub Code Scanning. Le SBOM CycloneDX est archivé comme artifact GitHub pendant 90 jours.
+
+Les permissions ont été limitées au niveau de chaque job selon le principe du moindre privilège.
+
+### Étape 8 – Rendre les contrôles obligatoires
+
+Les status checks suivants ont été ajoutés aux contrôles obligatoires de la branche `main` :
+- `secrets`
+- `bandit`
+- `sca`
+- `image`
+
+Le job Semgrep n'est pas obligatoire, car il est configuré comme non bloquant.
+
+Après exécution du workflow sur le code actuel, les résultats des différents outils ont été consultés dans GitHub Actions. Les alertes Semgrep sont également accessibles dans **Security → Code scanning**.
+
+#### Résultats des analyses
+
+Compléter ce tableau à partir des logs réels de la pipeline :
+
+| Outil | Règle / CVE détectée | Fichier / composant concerné | Sévérité |
+|---|---|---|---|
+| Gitleaks | Aucune fuite de secret détectée | 1 commit analysé | — |
+| Semgrep | 20 findings détectés (20 blocking) – règles à détailler dans Code Scanning | 28 fichiers analysés | À préciser selon les alertes |
+| Bandit | B104 – hardcoded_bind_all_interfaces | `wsgi.py:6` | Medium |
+| Bandit | B608 – hardcoded_sql_expressions | `app/routes.py:80` | Medium |
+| Bandit | B506 – yaml_load | `app/routes.py:88` | Medium |
+| pip-audit | Analyse non exécutée / résultat indisponible | — | — |
+| Trivy filesystem | Analyse non exécutée : action Trivy introuvable | — | — |
+| Trivy image | Analyse non exécutée : action Trivy introuvable | — | — |
+
+
+#### Conclusion
+
+Cette pipeline permet d'intégrer plusieurs contrôles de sécurité directement dans le processus CI/CD. Elle détecte les secrets exposés, les problèmes de sécurité dans le code source, les dépendances vulnérables et les vulnérabilités présentes dans l'image Docker.
+
+Les contrôles bloquants empêchent la validation d'une modification lorsque des problèmes dépassant les seuils définis sont détectés. Le rapport SARIF et le SBOM permettent également de conserver une trace des analyses effectuées.
+
+
 ## Jour 4 – DAST, non-régression, performance du pipeline
