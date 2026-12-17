@@ -207,8 +207,14 @@ Donc :
 - Nouvelle version : v1.1.0
 - Type d'incrément : MINOR.
 
+Rollback a été déclenché à 10h45. Il a terminé à 10h47
+
 ## Jour 3 – Sécurité dans le pipeline (secrets, SAST, SCA)
 
-
+Pour chaque résultat, complétez ce tableau dans le rapport :
+Fichier et ligne Règle gitleaks Vrai secret ou faux
+positif ?
+Fichier et ligne, Règle gitleaks, vrai secret ou faux positif, Justification
+Lancez aussi bandit -r app wsgi.py et repérez les alertes B105. Les deux outils trouvent-ils les mêmes choses ? Pourquoi ?
 
 ## Jour 4 – DAST, non-régression, performance du pipeline
