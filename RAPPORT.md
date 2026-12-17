@@ -200,7 +200,12 @@ La première version livrable de l'application a été créée à l'aide du tag 
 
 Un tag est une référence lisible et modifiable qui permet d'identifier une version d'une image Docker, par exemple `1.0.0`. Un digest est une empreinte cryptographique SHA-256 immuable qui identifie précisément le contenu de l'image et garantit son intégrité.
 
+Dans le projet, j'ajoutes le champ priority aux tâches. C'est une nouvelle fonctionnalité qui ne casse pas les fonctionnalités existantes.
 
+Donc :
+- Ancienne version : v1.0.0
+- Nouvelle version : v1.1.0
+- Type d'incrément : MINOR.
 
 ## Jour 3 – Sécurité dans le pipeline (secrets, SAST, SCA)
 
