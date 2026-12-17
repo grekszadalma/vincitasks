@@ -1,9 +1,6 @@
 
 repos:
-  - repo: local
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.24.3
     hooks:
-      - id: ruff
-        name: Ruff
-        entry: ruff check
-        language: system
-        types: [python]
+      - id: gitleaks

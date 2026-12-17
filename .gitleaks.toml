@@ -1,0 +1,5 @@
+[[rules]]
+id = "github-test-token"
+description = "Test GitHub token"
+regex = '''ghp_[A-Za-z0-9]{36}'''
+keywords = ["ghp_"]

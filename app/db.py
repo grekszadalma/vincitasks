@@ -1,3 +1,4 @@
+
 import sqlite3
 
 from flask import current_app, g
@@ -15,7 +16,6 @@ def close_db(_exc=None):
     if db is not None:
         db.close()
 
-#testing
 
 def init_db(app):
     app.teardown_appcontext(close_db)
