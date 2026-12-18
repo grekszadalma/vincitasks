@@ -4,7 +4,14 @@
 # ================================
 FROM python:3.12-slim AS build
 
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
+
+# Mettre à jour pip
+RUN python -m pip install --no-cache-dir --upgrade pip setuptools>=78.1.1
 
 # Copier uniquement les dépendances
 COPY requirements.txt .
@@ -18,6 +25,12 @@ RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
 # ================================
 FROM python:3.12-slim
 
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && rm -rf /var/lib/apt/lists/*
+
+
+
 WORKDIR /app
 
 # Version de l'application
@@ -26,6 +39,9 @@ ENV APP_VERSION=${APP_VERSION}
 
 # Copier les dépendances depuis le stage build
 COPY --from=build /install /usr/local
+
+# Mettre à jour pip dans l'image finale
+RUN python -m pip install --no-cache-dir --upgrade pip setuptools>=78.1.1
 
 # Copier le code source après les dépendances
 COPY . .
