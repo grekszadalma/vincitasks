@@ -2,7 +2,7 @@
 # ================================
 # Stage 1 : Build
 # ================================
-FROM python:3.12-slim AS build
+FROM python:3.15-slim AS build
 
 RUN apt-get update \
     && apt-get upgrade -y \
@@ -23,7 +23,7 @@ RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
 # ================================
 # Stage 2 : Runtime
 # ================================
-FROM python:3.12-slim
+FROM python:3.15-slim
 
 RUN apt-get update \
     && apt-get upgrade -y \
