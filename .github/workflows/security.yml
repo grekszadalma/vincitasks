@@ -128,7 +128,7 @@ jobs:
           persist-credentials: false
 
       - name: Build Docker image
-        run: docker build -t vincitasks:security .
+        run: docker build --pull --no-cache -t vincitasks:security .
 
       - name: Scan Docker image with Trivy
         uses: aquasecurity/trivy-action@v0.36.0
